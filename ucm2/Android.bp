@@ -1106,6 +1106,20 @@ phony {
     ],
 }
 
+// conf.d/sdm660/sdm660.conf
+//
+// NOT installed, path contains whitespace (see ucm2/conf.d/Android.bp):
+//   conf.d/sdm660/Xiaomi Mi 9 Lite.conf
+phony {
+    name: "alsa-ucm-conf-card-sdm660",
+    required: [
+        "alsa-ucm-conf-base",
+        "alsa-ucm-conf-files-Xiaomi_pyxis",
+        "alsa-ucm-conf-files-conf.d_sdm660",
+        "alsa-ucm-conf-files-lib",
+    ],
+}
+
 // conf.d/sdm845/DB845c.conf -> ../../Qualcomm/sdm845/sdm845.conf
 // conf.d/sdm845/LENOVO-81JL-LenovoYOGAC630_13Q50-LNVNB161216.conf -> ../../Qualcomm/sdm845/Lenovo-YOGA-C630-13Q50.conf
 phony {

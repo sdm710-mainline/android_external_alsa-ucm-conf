@@ -38,6 +38,16 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "alsa-ucm-conf-files-Xiaomi_pyxis",
+    vendor: true,
+    relative_install_path: "alsa/ucm2/Xiaomi/pyxis",
+    srcs: [
+        "pyxis/HiFi.conf",
+        "pyxis/pyxis.conf",
+    ],
+}
+
+prebuilt_etc {
     name: "alsa-ucm-conf-files-Xiaomi_riva",
     vendor: true,
     relative_install_path: "alsa/ucm2/Xiaomi/riva",
@@ -116,6 +126,7 @@ phony {
         "alsa-ucm-conf-files-Xiaomi_daisy",
         "alsa-ucm-conf-files-Xiaomi_davinci",
         "alsa-ucm-conf-files-Xiaomi_mido",
+        "alsa-ucm-conf-files-Xiaomi_pyxis",
         "alsa-ucm-conf-files-Xiaomi_riva",
         "alsa-ucm-conf-files-Xiaomi_santoni",
         "alsa-ucm-conf-files-Xiaomi_surya",
@@ -148,6 +159,14 @@ phony {
     name: "alsa-ucm-conf-dir-Xiaomi_mido",
     required: [
         "alsa-ucm-conf-files-Xiaomi_mido",
+    ],
+}
+
+// Everything below ucm2/Xiaomi/pyxis/.
+phony {
+    name: "alsa-ucm-conf-dir-Xiaomi_pyxis",
+    required: [
+        "alsa-ucm-conf-files-Xiaomi_pyxis",
     ],
 }
 

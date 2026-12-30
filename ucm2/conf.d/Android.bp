@@ -19,6 +19,7 @@ package {
 // specific conf.d/<driver>/<driver>.conf that dispatches on the
 // card long name.
 //
+//   ucm2/conf.d/sdm660/Xiaomi Mi 9 Lite.conf
 //   ucm2/conf.d/simple-card/Librem 5 Devkit.conf
 //   ucm2/conf.d/simple-card/Librem 5.conf
 //   ucm2/conf.d/sm8250/POCO X3.conf
@@ -134,6 +135,15 @@ prebuilt_etc {
     relative_install_path: "alsa/ucm2/conf.d/samsung-j7chn",
     srcs: [
         "samsung-j7chn/samsung-j7chn.conf",
+    ],
+}
+
+prebuilt_etc {
+    name: "alsa-ucm-conf-files-conf.d_sdm660",
+    vendor: true,
+    relative_install_path: "alsa/ucm2/conf.d/sdm660",
+    srcs: [
+        "sdm660/sdm660.conf",
     ],
 }
 
@@ -1385,6 +1395,7 @@ phony {
         "alsa-ucm-conf-files-conf.d_samsung-j5chn",
         "alsa-ucm-conf-files-conf.d_samsung-j7chn",
         "alsa-ucm-conf-link-conf.d_sc8280xp_sc8280xp",
+        "alsa-ucm-conf-files-conf.d_sdm660",
         "alsa-ucm-conf-link-conf.d_sdm845_DB845c",
         "alsa-ucm-conf-link-conf.d_sdm845_LENOVO-81JL-LenovoYOGAC630_13Q50-LNVNB161216",
         "alsa-ucm-conf-link-conf.d_simple-card_PinePhone",
@@ -2114,6 +2125,14 @@ phony {
     name: "alsa-ucm-conf-dir-conf.d_sc8280xp",
     required: [
         "alsa-ucm-conf-link-conf.d_sc8280xp_sc8280xp",
+    ],
+}
+
+// Everything below ucm2/conf.d/sdm660/.
+phony {
+    name: "alsa-ucm-conf-dir-conf.d_sdm660",
+    required: [
+        "alsa-ucm-conf-files-conf.d_sdm660",
     ],
 }
 
